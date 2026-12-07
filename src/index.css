@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens: the ÉLAN BEAUTY brand palette, fonts and motion.
+ * Tailwind turns each of these into utility classes, for example:
+ *   --color-ivory   ->  bg-ivory, text-ivory, border-ivory
+ *   --font-serif    ->  font-serif
+ *   --ease-elegant  ->  ease-elegant
+ */
+@theme {
+  --color-ivory: #f7f3ee;
+  --color-beige: #e7dcd2;
+  --color-rose: #b99a8a;
+  --color-brown: #66534b;
+  --color-charcoal: #292522;
+  /* Not a new colour: 70% Warm Brown + 30% Dusty Rose. Background of the «Догляд за обличчям» section */
+  --color-taupe: #7f685e;
+
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-quote: 'Prata', 'Cormorant Garamond', Georgia, serif; /* «Філософія» quote only */
+
+  /* From this width the header shows the full menu instead of the ☰ button (nav:… classes) */
+  --breakpoint-nav: 56.25rem; /* 900px */
+
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-charcoal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-normal;
+  }
+
+  ::selection {
+    @apply bg-rose text-ivory;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-rose);
+    outline-offset: 4px;
+  }
+}
+
+/* Page width and side padding shared by header, footer and sections. */
+@utility page-container {
+  @apply mx-auto w-full max-w-[1440px] px-5 md:px-10 xl:px-16;
+}
+
+/*
+ * Short editorial note beside a heading («Нюдові відтінки, акуратна форма…»):
+ * the heading serif in italic, like a caption in a magazine. Colour is set where it is used.
+ */
+@utility lead-note {
+  @apply font-serif text-xl leading-[1.45] text-pretty italic md:text-[1.375rem] md:leading-[1.45];
+}
+
+/*
+ * Thin underline that draws in from the left on hover
+ * and leaves to the right when the cursor moves away.
+ */
+@utility link-underline {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: var(--underline-offset, -4px);
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-elegant);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
